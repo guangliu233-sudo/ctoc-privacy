@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CtoC 隐私政策</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 72px;
+    font: 16px/1.75 -apple-system, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    color: #1a1a1c;
+    background: #f6f7fb;
+  }
+  main { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 36px 32px 40px; box-shadow: 0 6px 28px rgba(20, 30, 60, .08); }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .5px; }
+  .meta { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; padding-left: 10px; border-left: 4px solid #0a84ff; }
+  p, li { margin: 8px 0; }
+  ul { padding-left: 22px; }
+  code { background: #f1f3f9; border-radius: 5px; padding: 1px 6px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e7ef; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f7f8fc; font-weight: 600; }
+  a { color: #0a6cff; }
+  footer { max-width: 760px; margin: 20px auto 0; color: #8a90a0; font-size: 13px; text-align: center; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #101114; color: #e8e9ee; }
+    main { background: #1a1c21; box-shadow: none; }
+    th { background: #23262e; }
+    th, td { border-color: #2e323c; }
+    code { background: #23262e; }
+    .meta, footer { color: #9aa0ae; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>CtoC 隐私政策</h1>
+  <div class="meta">版本：v1.1　生效日期：2026-12-17　最后更新：2026-12-22</div>
+
+  <p>本应用（CtoC，包名 <code>com.coooc.netkit</code>）是一款基于 mihomo 内核的本地代理客户端。
+  我们不设开发者服务器，不提供账号体系，不做用户画像与广告投放。以下说明本应用如何处理数据。</p>
+
+  <h2>1. 我们收集与不收集什么</h2>
+  <ul>
+    <li>不收集：IMEI、OAID、手机号、通讯录、短信、相册、精确位置、剪贴板。</li>
+    <li>不收集：应用使用行为埋点、崩溃上报、设备标识符上传。</li>
+    <li>会保存在本机的：见第 2 节。</li>
+    <li>会发往第三方的：仅限第 3 节列明的请求，且不含开发者服务器。</li>
+  </ul>
+
+  <h2>2. 本地存储的数据</h2>
+  <p>以下数据仅保存在设备本机的应用沙箱内，不会上传给开发者：</p>
+  <ul>
+    <li>订阅链接、订阅 YAML、订阅流量与到期信息（订阅链接可能包含服务商分配给您的凭据，属敏感信息）；</li>
+    <li>应用设置（代理模式、端口、DNS、分应用代理、主题等）；</li>
+    <li>按天 / 按应用的用量统计、上一次连接用量；</li>
+    <li>节点手动排序、已知本地应用列表；</li>
+    <li>连接记录（域名、IP、端口、规则、链路、上下行、应用归属），仅用于当前界面展示。</li>
+  </ul>
+  <p>数据保留期限：上述数据在您删除或卸载应用前持续保留，我们不设远程副本。</p>
+  <p>清除方式：</p>
+  <ul>
+    <li>「用量」页可清空用量记录；</li>
+    <li>「订阅」页可删除订阅；</li>
+    <li>「工具 → 备份与恢复」可导出或覆盖本地数据；</li>
+    <li>卸载应用会删除全部本地数据。</li>
+  </ul>
+
+  <h2>3. 网络请求与第三方</h2>
+  <p>应用会在以下场景发起网络请求，请求不经过开发者服务器：</p>
+  <table>
+    <thead><tr><th>场景</th><th>目标</th><th>触发时机</th></tr></thead>
+    <tbody>
+      <tr><td>拉取 / 更新订阅</td><td>您添加的订阅服务商链接</td><td>您点击刷新或自动更新时</td></tr>
+      <tr><td>查询出口 IP（已连接）</td><td><code>ipinfo.io</code>、<code>api.ip.sb</code>（经本机代理）</td><td>首页展示代理 IP 时</td></tr>
+      <tr><td>查询本地 IP（未连接）</td><td><code>myip.ipip.net</code>、<code>ip.3322.net</code>、<code>ipinfo.io</code></td><td>首页展示本地 IP 时</td></tr>
+      <tr><td>扫码</td><td>系统 ScanKit 界面</td><td>您主动扫码时</td></tr>
+      <tr><td>访问目标网站</td><td>按您的规则直连或经代理</td><td>您使用网络时</td></tr>
+    </tbody>
+  </table>
+  <p>这些第三方服务可能按其自身隐私政策记录请求信息（如 IP、User-Agent）。本应用不控制其行为，
+  建议查阅其隐私政策。除上述请求外，应用不与开发者或任何第三方共享您的数据。</p>
+
+  <h2>4. 连接监控</h2>
+  <p>「工具 → 连接」展示经本机内核处理的连接元数据（域名、IP、端口、部分规则、链路、上下行、应用归属）。
+  不抓取、不保存、不上传数据包内容（payload）。应用归属优先使用系统接口与 <code>/proc</code> 进程信息，
+  受系统能力限制，无法解析时显示 UID 或「未知」。</p>
+
+  <h2>5. 权限说明</h2>
+  <table>
+    <thead><tr><th>权限</th><th>用途</th><th>是否必需</th></tr></thead>
+    <tbody>
+      <tr><td><code>ohos.permission.INTERNET</code></td><td>代理转发、订阅与 IP 查询</td><td>必需</td></tr>
+      <tr><td><code>ohos.permission.GET_NETWORK_INFO</code></td><td>判断网络状态与网络类型</td><td>必需</td></tr>
+      <tr><td><code>ohos.permission.KEEP_BACKGROUND_RUNNING</code></td><td>VPN 运行期间保持长连接</td><td>可选（拒绝后切后台可能断开）</td></tr>
+      <tr><td><code>ohos.permission.GET_BUNDLE_INFO</code></td><td>按已知包名查询应用信息，用于分应用代理与应用归属</td><td>可选（拒绝后分应用代理受限）</td></tr>
+    </tbody>
+  </table>
+  <p>本应用不申请相机、位置、存储或通讯录权限；扫码使用系统统一界面，相机画面由系统处理，
+  应用只接收二维码文本。</p>
+
+  <h2>6. 广告与数据共享</h2>
+  <p>应用不包含广告 SDK，不出售、不共享、不转让您的本地数据；不进行个性化推荐。</p>
+
+  <h2>7. 未成年人</h2>
+  <p>本应用不面向未成年人单独提供服务，也不主动收集未成年人个人信息。若未成年人使用，
+  应在监护人指导下进行。</p>
+
+  <h2>8. 您的权利</h2>
+  <p>您可以随时：查看与修改本地设置、删除订阅、清空用量、导出备份、卸载应用以删除全部本地数据。
+  因数据不在开发者服务器，无需申请账号注销。</p>
+
+  <h2>9. 政策更新</h2>
+  <p>本政策更新后会随应用版本发布，并在应用内「工具 → 关于 → 隐私政策」展示最新版本与生效日期。</p>
+
+  <h2>10. 开源许可</h2>
+  <p>本项目以 GPL-3.0 发布，内核使用 mihomo（Clash.Meta，GPL-3.0）。完整许可文本见应用内
+  「工具 → 关于 → 开源许可」，或 <a href="https://www.gnu.org/licenses/gpl-3.0.txt">https://www.gnu.org/licenses/gpl-3.0.txt</a>。
+  第三方组件清单见仓库 <code>THIRD_PARTY_NOTICES.md</code>。</p>
+
+  <h2>11. 联系方式</h2>
+  <p>隐私相关问题请通过应用市场详情页公布的开发者联系方式反馈，
+  或发送邮件至 <a href="mailto:REPLACE-WITH-YOUR-EMAIL">REPLACE-WITH-YOUR-EMAIL</a>。</p>
+</main>
+<footer>CtoC · com.coooc.netkit · 本页面内容与应用内「工具 → 关于 → 隐私政策」一致</footer>
+</body>
+</html>
